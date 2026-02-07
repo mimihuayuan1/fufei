@@ -1,0 +1,512 @@
+
+<html lang="">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,viewport-fit=cover">
+    <meta name="applicable-device" content="pc,mobile">
+    <meta name="format-detection" content="telephone=yes">
+    <title>秘密花园</title>
+    <style>
+      html {
+        /* 标准字体大小可以，在移动端使用的rem适配的话会动态改变。 */
+        font-size: 14px;
+        /*  使用IE盒模型（个人取舍，我一般设置width是这是盒子的真实大小，包括padding和border） */
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        /* 在有些手机浏览器中点击一个链接或着可点击元素的时候，会出现一个半透明的灰色背景； */
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+        /* 提升移动端滚动的体验效果  */
+        -webkit-overflow-scrolling: touch;
+        overflow-scrolling: touch;
+        /* 与浏览器窗口高度一致 */
+        height: 100%;
+      }
+
+      body {
+        /* 有些背景默认为浅灰色，所以统一设置为纯白 */
+        background: #fff;
+        /* 照着antd上面来的，在公司就别用微软雅黑了，不建议字体使用rem。 */
+        font: 14px, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica,
+          Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+          "Segoe UI Symbol";
+        /* 使字体更加顺滑 */
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* 去除浏览器默认的margin和padding, 自行删减一些不必要的标签 */
+      body,
+      p,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      dl,
+      dd,
+      ul,
+      ol,
+      th,
+      td,
+      button,
+      figure,
+      input,
+      textarea,
+      form,
+      pre,
+      blockquote,
+      figure {
+        margin: 0;
+        padding: 0;
+      }
+
+      a {
+        /* 小手 */
+        cursor: pointer;
+        /* 取消超链接的默认下划线 */
+        text-decoration: none;
+        /* antd里面还做了 ， 看你团队需不需要这样的风格 */
+        transition: color 0.3s ease;
+      }
+
+      ol,
+      ul {
+        /* 去除自带的ugly样式。 */
+        list-style: none;
+      }
+
+      /* 这些节点部分属性没有继承父节点样式，所有继承一下，并取消outline，外轮廓的效果 */
+      a,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      input,
+      select,
+      button,
+      textarea {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        font-style: inherit;
+        line-height: inherit;
+        color: inherit;
+        outline: none;
+      }
+
+      button,
+      input[type="submit"],
+      input[type="button"] {
+        /* 可点击小手 */
+        cursor: pointer;
+      }
+      /* 取消部分浏览器数字输入控件的操作按钮 apperance可以改变控件的外观。 */
+      input[type="number"] {
+        -moz-appearance: textfield;
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        margin: 0;
+        -webkit-appearance: none;
+      }
+      /**
+ * 删除Firefox中的内边框和填充。
+ */
+      button::-moz-focus-inner,
+      [type="button"]::-moz-focus-inner,
+      [type="reset"]::-moz-focus-inner,
+      [type="submit"]::-moz-focus-inner {
+        border-style: none;
+        padding: 0;
+      }
+      /**
+ * 让html5中的hidden在IE10中正确显示
+ */
+
+      [hidden] {
+        display: none;
+      }
+      template {
+        /* 有些浏览器会显示template 不过template标签用的也少，自行取舍。 */
+        display: none;
+      }
+    </style>
+    <style>
+      html {
+        height: 100%;
+      }
+      body {
+        position: relative;
+        height: 100%;
+        width: 100%;
+        background: rgb(252, 241, 235);
+        padding-top: 2.5rem /* 40/16 */;
+      }
+      .m-avatar {
+        margin: auto;
+        width: 6rem /* 96/16 */;
+        height: 6rem /* 96/16 */;
+        overflow: hidden;
+        border-radius: 3.125rem /* 50/16 */;
+        border: .0625rem /* 1/16 */ solid rgb(232, 233, 237);
+      }
+      .m-avatar img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .m-text h5 {
+        margin-top: .625rem /* 10/16 */;
+        text-align: center;
+        font-size: 1rem /* 16/16 */;
+        color: rgb(111, 45, 0);
+        font-weight: 500;
+      }
+      .m-text p {
+        margin-top: .5rem /* 8/16 */;
+        line-height: 1.25rem /* 20/16 */;
+        text-align: center;
+        font-size: .875rem /* 14/16 */;
+        color: rgb(111, 45, 0);
+      }
+      .m-btns {
+        width: 90%;
+        margin: 1.25rem /* 20/16 */ auto 0 ;
+      }
+      .btn {
+        position: relative;
+        margin-bottom: 1.25rem /* 20/16 */;
+        background: linear-gradient(90deg, #ff7000, #ffba00) !important;
+        border: .125rem /* 2/16 */ solid #6f2d00;
+        border-radius: 1.875rem /* 30/16 */;
+        min-height: 1.875rem /* 30/16 */;
+        padding: .75rem /* 12/16 */ .875rem /* 14/16 */;
+        font-size: 1rem /* 16/16 */;
+        font-weight: bold;
+        flex-grow: 1;
+        overflow-wrap: break-word;
+        word-break: break-all;
+        white-space: pre-wrap;
+        line-height: 1.125rem /* 18/16 */;
+        color: white;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .btn::after {
+        content: "";
+        display: inline-block;
+        width: .5rem /* 8/16 */;
+        height: .5rem /* 8/16 */;
+        border-top: 2px solid #3d3d3d;
+        border-right: 2px solid #3d3d3d;
+        transform: rotate(45deg) translateY(-50%);
+        -webkit-transform: rotate(45deg) translateY(-50%);
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 1rem /* 16/16 */; /* 箭头距离右边框的距离 */
+      }
+      .btn.shake_button {
+        animation: shake_button 3s linear 0s infinite normal none running;
+      }
+      /* add */
+      .btn img {
+        display: inline-block;
+        width: 2.625rem;
+        height: 2.625rem;
+        border-radius: 50%;
+        margin-right: .625rem
+      }
+
+      .m-qr {
+      }
+      .m-qr p {
+        font-weight: 500;
+        text-align: center;
+        font-size: 1rem /* 16/16 */;
+        color: rgb(111, 45, 0);
+      }
+      .m-qr img {
+        display: block;
+        margin: 1.25rem /* 20/16 */ auto;
+        width: 90%;
+        background: #ddd;
+      }
+
+      @keyframes shake_button {
+        0% {
+          transform: translateX(3px) rotate(1deg);
+        }
+
+        2.5% {
+          transform: translateX(-3px) rotate(-1deg);
+        }
+
+        5% {
+          transform: translateX(3px) rotate(1deg);
+        }
+
+        7.5% {
+          transform: translateX(-3px) rotate(-1deg);
+        }
+
+        10% {
+          transform: translateX(2px) rotate(1deg);
+        }
+
+        12.5% {
+          transform: translateX(-2px) rotate(-1deg);
+        }
+
+        15% {
+          transform: translateX(2px) rotate(1deg);
+        }
+
+        17.5% {
+          transform: translateX(-2px) rotate(-1deg);
+        }
+
+        20% {
+          transform: translateX(1px) rotate(1deg);
+        }
+
+        22.5% {
+          transform: translateX(-1px) rotate(-1deg);
+        }
+
+        25% {
+          transform: translateX(0) rotate(0deg);
+        }
+      }
+    </style>
+    <!-- add -->
+    <style>
+      .m-contact {
+        text-align: center;
+        color: #1989fa;
+      }
+      .m-dialog {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        top: 0;
+        z-index: 999;
+        display: none;
+      }
+
+      .m-dialog .dialog-mask {
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5)
+      }
+      
+      .m-dialog .dialog-content {
+        position: absolute;
+        top: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 21.875rem;
+        padding: 1.25rem;
+        background: #ffffff;
+        border-radius: 1.875rem; 
+      }
+      .m-dialog .dialog-close {
+        position: absolute;
+        right: 1.625rem;
+        width: 2rem;
+        height: 1.875rem;
+        background: url(./files/xxxx.jpg) no-repeat;
+        background-size: 100% 100%;
+      }
+      .m-dialog .dialog-header {
+        height: 2.5rem
+      }
+      .m-dialog .dialog-main {
+        display: flex;
+		justify-content: center; /* 水平方向居中 */
+		align-items: center; /* 垂直方向居中 */
+      }
+      .m-dialog .dialog-main img {
+        display: block;
+        width: 80%;
+        min-height: 100px;
+        background: #ddd;
+      }
+      .m-dialog .dialog-footer {
+        margin-top: 1rem;
+        text-align: center;
+        font-size: 1rem;
+        color: rgb(150, 151, 153);
+      }
+    </style>
+  <style type="text/css">.qa-sdk-wrapper {
+  position: fixed;
+  width: 400px;
+  right: -600px;
+  max-height: 530px;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s ease-in-out;
+  background: #fff;
+}
+
+.qa-sdk-close-btn {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.qa-sdk-close-btn:hover {
+  border-radius: 50%;
+  background-color: #d5d9df;
+}
+
+#qa-sdk-iframe {
+  width: 400px;
+}
+
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .qa-sdk-wrapper{
+    width: 356px;
+  }
+  #qa-sdk-iframe {
+    width: 356px;
+  }
+}
+</style><style id="ai-assist-webType-style">
+    .ai-assist-highlight {
+      background: yellow;
+    }
+    @media print {
+      #ai-assist-root-bangs,
+      #ai-assist-root-bilibili,
+      #ai-assist-root-new {
+        display: none !important;
+      }
+    }
+  </style></head>
+  <body>
+    <div class="g-box">
+      <div class="m-avatar">
+        <img src="https://www.zn35.cc/files/头像.jpg" alt="">
+      </div>
+      <div class="m-text">
+        <h5>秘密花园</h5>
+        <p>
+          妮妮本人自菉视频进群，群里有视频免费看 
+          <br>
+          每晚9点更新最新自🦌视频(别退群)
+        </p>
+      </div>
+      <div class="m-btns">
+        <div onclick="Jumpqun()" class="btn shake_button">点这里：妮妮的秘密基地➡︎每日更❤️</div>
+        <!--
+        <div onclick="Jumpyin()" class="btn">2：白嫖精品资源➡︎新🍉吃不停</div>
+        -->
+        <div onclick="Jumppan()" class="btn">名额有限哦哥哥们⬆️永久观看</div>
+        
+        <div class="btn">点击上方按钮看嫩嫩的BB跟大雷</div>
+        
+        <!--
+        <div onclick="handleJump()" class="btn">网页打不开/无法支付/未进群➡︎点我解决</div>
+        <div onclick="handleShowDialog(&#39;add&#39;)" class="btn">
+          <img src="https://www.zn35.cc/files/wei.jpg" alt=""> 
+          <span>网页打不开/无法支付/未进群➡︎点我解决</span>
+        </div>
+        -->
+      </div>
+      
+      <!--
+      
+      <div class="m-qr">
+        <p>如果无法跳转保存二维码扫码进</p>
+        <img id="qrcode" src="./标题_files/Q群.jpg" alt="">
+      </div>
+       -->
+      
+    </div>
+    <div class="m-dialog" id="dialog-wechat">
+      <div class="dialog-mask"></div>
+      <div class="dialog-content">
+        <div class="dialog-close" onclick="handleHideDialog()"></div>
+        <div class="dialog-header"></div>
+        <div class="dialog-main">
+          <img id="wechatUrl" alt="">
+        </div>
+        <div class="dialog-footer">微信扫一扫, 加我好友</div>
+      </div>
+    </div>
+  
+  <script>
+    // 生成随机三个字符的函数
+    function generateRandomChars() {
+        const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let randomChars = '';
+        for (let i = 0; i < 3; i++) {
+            const randomIndex = Math.floor(Math.random() * chars.length);
+            randomChars += chars[randomIndex];
+        }
+        return randomChars;
+    }
+
+    // 生成随机三个字符
+    const randomThreeChars = generateRandomChars();
+    
+    const qunurl = `./qun.html`; 
+    const yinurl = `./yin.html`; 
+    const panurl = `./pan.html`; 
+    // ---------这个是二维码链接
+    const qrUrl = 'https://www.zn35.cc/files/Q群.jpg'; 
+    // 弹窗二维码
+    const dialogWechatUrl = 'https://www.zn35.cc/files/绿泡泡.jpg';
+    // 联系二维码
+    const linkWechatUrl = ' '
+
+
+    document.querySelector('#qrcode').src = qrUrl
+    function Jumpqun() {
+      location.href = qunurl
+    }
+    function Jumpyin() {
+      location.href = yinurl
+    }
+    function Jumppan() {
+      location.href = panurl
+    }
+  </script>
+  <!-- add -->
+  <script>
+    var $dialog = document.querySelector('#dialog-wechat');
+    function handleShowDialog(type) {
+      if(type === 'add') {
+        document.querySelector('#wechatUrl').src = dialogWechatUrl
+      } else {
+        document.querySelector('#wechatUrl').src = linkWechatUrl
+      }
+      $dialog.style.display = 'block';
+    }
+    function handleHideDialog() {
+      $dialog.style.display = 'none';
+    }
+  </script>
+  
+</body>
+</html>

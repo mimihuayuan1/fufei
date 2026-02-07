@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link rel="shortcut icon" href="https://www.zn35.cc/images/index/favicon.ico"/>
+    <title>COS-吃瓜-交友</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+    <link href="https://www.zn35.cc/libs/layer/admin/layui.css-v=AI_KF.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://www.zn35.cc/css/mobile/mobile.css">
+    <link href="https://www.zn35.cc/libs/layer/skin/layer.css-v=AI_KF.css" type="text/css" rel="stylesheet" />
+    <style type="text/css">
+        #close_icon {
+            position: absolute;
+            right: 10px;
+            top: 2px;
+            cursor: pointer;
+        }
+
+        .input-but {
+            position: relative;
+            display: inline-block;
+            vertical-align: middle;
+            width: 30px;
+            height: 30px;
+
+        }
+
+        .my-circle {
+            border-radius: 30px;
+        }
+
+        .size {
+            min-width: 30px;
+            height: 25px;
+            line-height: 30px;
+            border: none;
+        }
+
+        .fileinput {
+            width: 30px;
+            height: 30px;
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            opacity: 0;
+            filter: alpha(opacity=0);
+            cursor: pointer;
+        }
+
+
+     
+       .chatmsg_question{
+             position: relative;
+             margin-bottom: 228px;
+        }
+
+        .chatmsg .my-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .foot_msg {
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            position: relative;
+        }
+
+
+        #text_in {
+            width: 100%;
+            padding-right: 20%;
+            height: 50px;
+            float: left;
+            border: 0;
+            padding-left: 12px;
+            color: #555555;
+            font-size: 14px;
+        }
+
+        #text_in+.send-btn {
+            position: absolute;
+            right:12px;
+            top:9px;
+            width:60px;
+            height: 32px;
+            line-height: 32px;
+            font-size: 14px;
+            padding: 0;
+            text-align: center;
+        }
+
+        .msg-toolbar {
+            width: 100%;
+            height: 44px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: 50px;
+            background-color: #F2F5F7;
+        }
+
+        .msg-toolbar a {
+            float: left;
+            width: 20%;
+            margin: 0;
+            text-align: center;
+        }
+
+        .msg-toolbar a img {
+            margin-top: 10.5px;
+            height: 23px;
+            width: 23px;
+        }
+
+        .tool_box {
+            width: 100%;
+            height: auto;
+            position: absolute;
+            bottom: 94px;
+            top: -160px;
+            display: none;
+            background-color: #fff;
+        }
+
+        .wl_faces_main ul {
+            margin: 5px 5px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .wl_faces_main ul li {
+            float: left;
+            height: 30px;
+            width: 26px;
+            text-align: center;
+
+        }
+
+        .wl_faces_main ul li img {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+        }
+
+        .customer {
+            background-color: #FFC0CB;
+            display: inline-block;
+            padding: 12px;
+            float: right;
+            word-break: break-all;
+            word-wrap: break-word;
+            color: #ffffff;
+            border-radius: 8px;
+            border-top-right-radius: 0;
+            max-width: 80%;
+            box-sizing: border-box;
+        }
+
+        .outer-left:before, .outer-left > i {
+            height: 0;
+            border: 0;
+        }
+
+        .outer-right:before, .outer-right > i {
+            height: 0;
+            border: 0;            
+        }
+
+        .service {
+            background-color: #e9f0ef;
+            display: inline-block;
+            margin-left: 10px;
+            padding: 12px;
+            float: left;
+            word-break: break-all;
+            word-wrap: break-word;
+            color: #333;
+            border-radius: 8px;
+            border-top-left-radius: 0;
+            position: relative;
+            left: 0;
+            max-width: 80%;
+        }
+
+        .content {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            margin: 0;
+        }
+        .bg,.offline,.lang-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background-color: rgba(0, 0, 0, .4);
+            z-index: 998;
+            display: none;
+        }
+
+        .dialog {
+            width: 65%;
+            padding: 20px 25px;
+            border-radius: 5px;
+            background-color: #fff;
+            margin: 25% auto 0;
+            position: relative;
+            padding-bottom: 65px;
+        }
+
+        .bg .title,.lang-bg .title {
+            font-size: 15px;
+            text-align: center;
+            color: #555555;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .lang-choose span{
+            display: inline-block;
+            padding: 5px 10px;
+            background: #f0f2f7;
+            color: #555555;
+            font-size: 14px;
+            margin-right: 5px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            width: 94.5px;
+            text-align: center;
+        }
+
+        .lang-close{
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            cursor: pointer;
+        }
+
+        .lang-choose span:hover{
+            background: #FFC0CB;
+            color: #ffffff;
+        }
+
+        .evaluate-item {
+            height: 26px;
+            display: flex;
+            align-items: center;
+        }
+
+        .evaluate-item img {
+            height: 16px;
+            width: 16px;
+            cursor: pointer;
+            margin-left: 14px;
+        }
+
+        .evaluate-item img:first-of-type {
+            margin-left: 14px;
+        }
+
+        .evaluate-text {
+            display: none;
+            border: 1px solid #4AACFF;
+            color: #4AACFF;
+            height: auto;
+            font-size: 13px;
+            border-radius: 5px;
+            margin-left: 12px;
+            padding: 0 5px;
+        }
+
+        .about-text {
+            border: 1px solid #E5E3E9;
+            border-radius: 10px;
+            width: 68%;
+            padding: 5px 10px;
+        }
+
+        .evaluate-btn {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .dialog .evaluate-btn {
+            position: absolute;
+            width: 100%;
+            bottom: 0;
+            left: 0;
+            height: 45px;
+            line-height: 45px;
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+        }
+
+        .dialog .evaluate-btn button {
+            width: 50%;
+            border: 0;
+            font-size: 15px;
+        }
+
+        .dialog .evaluate-btn button.reset {
+            border-bottom-left-radius: 5px;
+            background-color: #F5F5F5;
+            color: #555555;
+        }
+
+
+        .dialog .evaluate-btn button.submit {
+            border-bottom-right-radius: 5px;
+            background-color: #1E9FFF;
+            color: #fff;
+        }
+
+        .evaluate-title {
+            min-width: 85px;
+            text-align: left;
+        }
+
+        .offline-item {
+            margin-bottom: 15px;
+        }
+
+        .offline-title {
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .offline-item input {
+            height: 40px;
+            border-radius: 20px;
+            padding: 0 5%;
+            border: 1px solid #E8E6EB;
+            width: 90%;
+        }
+
+        .keyword {
+            position: fixed;
+            bottom: 94px;
+            left: 0;
+            max-width: 100%;
+            height: 48px;
+            white-space: nowrap;
+            z-index: 90;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .keyword #question_key_list {
+            margin-top: 8px;
+            margin-left: 20px;
+        }
+
+        .keyword .swiper-slide {
+            display: inline-block;
+            width: auto;
+            height: 24px;
+            line-height: 24px;
+            padding: 0 10px;
+            border-radius: 12px;
+            border: 1px solid #E2E2E2;
+            font-size: 12px;
+            margin-right: 10px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+		.fanhui{
+            color: #fff!important;
+            line-height: 45px;
+		}
+
+        .lang-flag{
+            width: 16px;
+            display: inline-block;
+            margin-right: 3px;
+            margin-top: -2px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+
+<div class="offline"  >
+    <div class="dialog">
+        <div class="dialog-body">
+            <div style="margin-bottom: 20px;"></div>
+                    </div>
+    </div>    
+</div>
+	<a href="javascript:history.back(-1)" class="fanhui">
+		<i class="layui-icon" style="position: absolute;left:10px;font-size: 20px;z-index: 997" >&#xe603;</i>
+	</a>
+    <div class="header" style="background-color: #FFC0CB">
+        <span id="services" style="color: #FFF;"></span>妮妮<span id="status"></span>
+    </div>
+    <a href="javascript:" onclick="hint()" class="fanhui">
+        <i class="layui-icon state-mp3" style="position: absolute;right:40px;font-size: 20px;z-index: 997;cursor: pointer;" >&#xe645;</i>
+    </a>
+    <a href="javascript:" class="fanhui">
+        <i id="lang" class="layui-icon layui-icon-website" style="position: absolute;right:10px;font-size: 20px;z-index: 997;cursor: pointer;" ></i>
+    </a>
+
+    <div class="content" id="wrap" style="background-color: #fff">
+        <div style="height: 55px;width: 100%;"></div>
+        <ul id="log" class="conversation" >
+            
+			<li class="chatmsg" id="xiaox_49" style="height: auto;">
+				<div class="showtime"></div><div style="position: absolute;left:3px;"><img class="my-circle  se_pic" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre>欢迎哥哥加入妹妹的VIP通道，每天更新各种高质量制服写真合集😍，各种吃瓜还可交友👇️👇️👇️👇👇️👇️️</pre></div></div>
+			</li>
+			
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img src="https://www.zn35.cc/images/admin/20250226091721812.jpg"></p></pre></div></div>
+			</li>
+			
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img src="https://www.zn35.cc/images/admin/20250226093448882.jpg"></p></pre></div></div>
+			</li>
+		    
+			<li class="chatmsg" id="xiaox_49" style="height: auto;">
+				<div class="showtime"></div><div style="position: absolute;left:3px;"><img class="my-circle  se_pic" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre>这里不便分享过多，请哥哥移步妹妹的㊙️群，限时优惠-小门槛🧧9.9，快乐是自己给自己的呦🥰，早加入早享受！😛</pre></div></div>
+			</li>
+			<li class="chatmsg" id="xiaox_49" style="height: auto;">
+				<div class="showtime"></div><div style="position: absolute;left:3px;"><img class="my-circle  se_pic" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre>重要提示：严🈲未成年扫码入群</pre></div></div>
+			</li>
+			
+			<li class="chatmsg" id="xiaox_49" style="height: auto;">
+				<div class="showtime"></div><div style="position: absolute;left:3px;"><img class="my-circle  se_pic" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre>查看更多好玩的，长按保存或截屏下方二维码到微信扫一扫，精彩马上开始，进裙有大量陪玩妹子等你来选懂的哥哥赶紧来️哦！</pre></div></div>
+			</li>
+		    <li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img
+  class="doc-image"
+  src="https://huayuan.bx16.shop/2001.png"
+  alt="示例图片"
+>
+
+			</li>
+			
+			<li class="chatmsg" id="xiaox_49" style="height: auto;">
+				<div class="showtime"></div><div style="position: absolute;left:3px;"><img class="my-circle  se_pic" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre>️上边码如果扫不了，扫下面备用码👇️👇️👇️</pre></div></div>
+			</li>
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img
+  class="doc-image"
+  src="https://huayuan.bx16.shop/2002.png"
+  alt="示例图片"
+>
+
+			</li>
+			
+			<!--
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img src="https://www.zn35.cc/images/admin/jietu.jpg"></p></pre></div></div>
+			</li>
+            
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img src="https://www.zn35.cc/images/admin/fenxiang.jpg"></p></pre></div></div>
+			</li>
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img src="https://www.zn35.cc/images/admin/liao1.jpg"></p></pre></div></div>
+			</li>
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img src="https://www.zn35.cc/images/admin/liao2.jpg"></p></pre></div></div>
+			</li>
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img src="https://www.zn35.cc/images/admin/liao3.jpg"></p></pre></div></div>
+			</li>
+			<li class="chatmsg_no">
+				<div style="position: absolute;top:2px;left:3px;"><img class="my-circle" src="https://huayuan.bx16.shop/sucai/touxiang.png" width="40px" height="40px"></div><div class="outer-left"><div class="service"><pre><p><img src="https://www.zn35.cc/images/admin/xiangshou.jpg"></p></pre></div></div>
+			</li>
+			-->
+        </ul>
+        <div style="height: 94px;width: 100%;"></div>
+    </div>
+    <div class="keyword">
+        <div class="swiper-wrapper" id="question_key_list">
+        </div>
+    </div>
+    <div class="foot_all" style="position:fixed;bottom:0px;width: 100%;height: 94px;padding:0;z-index: 997">
+
+        <div class="tool_box">
+            <div class="wl_faces_content">
+                <div class="wl_faces_main">
+                    
+                </div>
+            </div>
+        </div>
+        <div class="foot_msg">
+            <div class="footer">
+                <input type="text" id="text_in" placeholder="请输入内容" class="layui-input" autocomplete="off"/>
+                <button class="layui-btn layui-btn-normal send-btn" style="background-color: #FFC0CB"
+                        onclick="send()">发送                </button>
+            </div>
+            <div class="msg-toolbar">
+                <a id="face_icon" href="javascript:" onclick="faceon()" style="margin-top: 7px;">
+                    <i class="layui-icon" style="font-size: 26px;cursor: pointer;color: #999999">&#xe6af;</i>
+                </a>
+                <a id="images" href="javascript:" style="margin-top: 7px;">
+                    <form id="picture" enctype="multipart/form-data">
+                        <div class="layui-box input-but  size">
+                            <i class="layui-icon" style="font-size: 26px;cursor: pointer;color: #999999">&#xe64a;</i>
+                            <input type="file" name="upload" class="fileinput" onchange="put()"/>
+                        </div>
+                    </form>
+                </a>
+                <a id="files" href="javascript:" style="margin-top: 7px;">
+                    <form id="file" enctype="multipart/form-data">
+                        <div class="layui-box input-but  size">
+                            <i class="layui-icon" style="font-size: 26px;cursor: pointer;color: #999999">&#xe64d;</i>
+                            <input type="file" name="folder" class="fileinput" onchange="putfile()"/>
+                        </div>
+                    </form>
+                </a>
+                <a id="location_icon" href="javascript:" onclick="get_location()" style="margin-top: 7px;">
+                    <i class="layui-icon" style="font-size: 26px;cursor: pointer;color: #999999">&#xe715;</i>
+                </a>
+                <a onclick="recOpen()" id="clickbf" style="margin-top: 7px;"><i class="layui-icon" style="font-size: 28px;cursor: pointer;color: #999999">&#xe6dc;</i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="https://www.zn35.cc/js/moblie/mochat.js"></script>
+
+<script>
+// 在原有代码最后添加二维码更新逻辑
+document.addEventListener("DOMContentLoaded", function() {
+    const qrcodeImg = document.getElementById('qrcode');
+    const qrcodeImg1 = document.getElementById('qrcode1');
+    // 初始加载
+    qrcodeImg.src = `/img/ma.jpg`;
+    qrcodeImg1.src = `/img/ma1.jpg`;
+    // 可选：每5分钟自动更新一次
+    setInterval(() => {
+        qrcodeImg.src = `/img/ma.jpg`;
+    }, 10000);
+    setInterval(() => {
+        qrcodeImg1.src = `/img/ma1.jpg`;
+    }, 10000);
+});
+</script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
+<script>LA.init({id:"3KuJpa1wZnaXnqEf",ck:"3KuJpa1wZnaXnqEf"})</script>
+</body>
+</html>
